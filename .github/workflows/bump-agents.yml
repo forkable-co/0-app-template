@@ -5,6 +5,13 @@ on:
     - cron: '0 6 * * 1'   # Mondays 06:00 UTC
   workflow_dispatch:
 
+# The reusable workflow re-renders AGENTS.md and opens a PR, so the job's token
+# needs write. Repos default the GITHUB_TOKEN to read-only, which makes the called
+# workflow fail at startup — grant least-privilege write here.
+permissions:
+  contents: write
+  pull-requests: write
+
 jobs:
   bump:
     uses: forkable-co/0-common-actions/.github/workflows/bump-agents.yml@main
