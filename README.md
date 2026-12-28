@@ -30,4 +30,10 @@ git add -A && git commit -m "chore: initialise 0-suite standards"
 Then build your app. Pull shared plumbing from [0-libs](https://github.com/forkable-co/0-libs)
 (`zero-tenant`, `zero-auth`, …) rather than reinventing auth/tenancy — see the standards’ *Shared code* rule.
 
+**A web SPA wires i18n from the start.** All user-facing strings go through the shared i18n runtime
+(`@0/i18n` + `src/i18n` + catalogs embedded from [0-i18n](https://github.com/forkable-co/0-i18n)), and the
+app ships the **`i18n-lint`** gate in `typecheck`/CI so a bare string literal fails the build (standards’
+*Time & i18n* rules). Copy an existing app (e.g. `file0`'s `web/scripts/{i18n-build,i18n-lint}.mjs` +
+`src/i18n/`) as the reference — it's baseline, not a later retrofit.
+
 MPL-2.0.
